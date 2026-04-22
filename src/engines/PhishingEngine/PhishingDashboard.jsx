@@ -31,9 +31,23 @@ export default function PhishingDashboard() {
     });
   };
 
+  const loadDemo = () => {
+    setHeaderData(`Return-Path: <bounces+12345@scammer-domain.net>
+Received: from unknown (192.168.1.10)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forged.com; s=s1;
+Subject: URGENT: Account Suspension Notice
+From: "Security Team" <security@paypal-update-alert.com>
+
+عزيزي العميل،
+لقد لاحظنا نشاطًا مشبوهًا على حسابك البنكي.
+الرجاء تحديث بياناتك فوراً عبر الرابط التالي لتجنب الإغلاق النهائي.
+هذا الإجراء مطلوب أمنياً بشكل عاجل جداً.
+`);
+  };
+
   return (
     <div>
-      <div className="panel-header">
+      <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
           <h2 style={{ marginBottom: '5px' }}>{t('phishingTitle')}</h2>
           <p className="text-muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>{t('phishingSubtitle')}</p>
@@ -43,8 +57,11 @@ export default function PhishingDashboard() {
 
       <div className="grid-2">
         <div className="panel">
-          <div className="panel-header">
+          <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 className="panel-title"><Mail size={16} style={{display: 'inline', marginInlineEnd: '8px', verticalAlign: 'text-bottom'}}/> {t('rawInput')}</h3>
+            <button className="btn" onClick={loadDemo} style={{ fontSize: '0.7rem', padding: '4px 8px', borderColor: 'var(--neon-orange)', color: 'var(--neon-orange)' }}>
+              {t('loadDemoSample') || "Load Demo"}
+            </button>
           </div>
           <div className="input-group">
             <label className="input-label">{t('pasteHeaders')}</label>

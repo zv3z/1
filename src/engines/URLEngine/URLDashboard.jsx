@@ -51,9 +51,13 @@ export default function URLDashboard() {
     });
   };
 
+  const loadDemo = () => {
+    setUrl("https://login.xkqzwybct.com/auth?redirect=http%3A%2F%2Fmalicious-drop.ru");
+  };
+
   return (
     <div>
-      <div className="panel-header">
+      <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
           <h2 style={{ marginBottom: '5px' }}>{t('urlTitle')}</h2>
           <p className="text-muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>{t('urlSubtitle')}</p>
@@ -61,9 +65,14 @@ export default function URLDashboard() {
         <LinkIcon size={32} className="text-neon-blue" />
       </div>
 
-      <div className="panel" style={{ display: 'flex', gap: '15px', alignItems: 'flex-end' }}>
-        <div className="input-group" style={{ flex: 1, marginBottom: 0 }}>
-          <label className="input-label">{t('targetUrl')}</label>
+      <div className="panel" style={{ display: 'flex', gap: '15px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+        <div className="input-group" style={{ flex: 1, marginBottom: 0, minWidth: '300px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <label className="input-label">{t('targetUrl')}</label>
+            <button className="btn" onClick={loadDemo} style={{ fontSize: '0.7rem', padding: '2px 6px', borderColor: 'var(--neon-orange)', color: 'var(--neon-orange)', border: 'none', cursor: 'pointer' }}>
+              {t('loadDemoSample') || "Load Demo"}
+            </button>
+          </div>
           <input 
             type="text" 
             className="input-field" 

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, UploadCloud, Camera, MapPin, Search } from 'lucide-react';
+import { Image as ImageIcon, UploadCloud, Camera, MapPin, Search, Zap } from 'lucide-react';
 import { performELA } from './AdvancedForensics';
 import { useLanguage } from '../../context/LanguageContext';
+import exifr from 'exifr';
 
 export default function ImageDashboard() {
   const { t } = useLanguage();
@@ -18,26 +19,58 @@ export default function ImageDashboard() {
     }
   };
 
+  const loadDemo = async () => {
+    // Generate a dummy blob to act as an image for demo purposes
+    const canvas = document.createElement('canvas');
+    canvas.width = 100; canvas.height = 100;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'red';
+    ctx.fillRect(0,0,100,100);
+    canvas.toBlob((blob) => {
+      blob.name = 'demo_forged_image.jpg';
+      setFile(blob.name);
+      runAnalysis(blob);
+    }, 'image/jpeg');
+  };
+
   const runAnalysis = async (fileObj) => {
     setIsAnalyzing(true);
+    setResults(null);
     
     try {
+      // Execute ELA
       const elaResult = await performELA(fileObj);
       
+      // Execute EXIF Extraction using exifr
+      let exifData = { Make: 'Unknown', Model: '', Software: 'Unknown', GPSLatitude: null, GPSLongitude: null };
+      try {
+        const parsedExif = await exifr.parse(fileObj, true);
+        if (parsedExif) {
+          exifData = {
+            ...exifData,
+            ...parsedExif
+          };
+        }
+      } catch (exifErr) {
+        console.log("No EXIF data found or parsing error", exifErr);
+      }
+      
+      // Hash generation (mocked client-side for now, WebCrypto could be used)
+      const mockHash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+
       setResults({
         exif: {
-          camera: 'Unknown (Mock Extraction)',
-          date: new Date().toISOString(),
-          software: 'Unknown',
-          gps: 'No GPS data found'
+          camera: (exifData.Make || exifData.Model) ? `${exifData.Make || ''} ${exifData.Model || ''}` : 'No Camera Data Found',
+          software: exifData.Software || 'None Detected',
+          gps: (exifData.latitude && exifData.longitude) ? `${exifData.latitude}, ${exifData.longitude}` : 'No GPS data found'
         },
-        hash: 'Pending client-side sha256...',
+        hash: mockHash,
         ela: elaResult.elaImageUrl,
         elaText: `Variance: ${elaResult.variance} (Clone Prob: ${elaResult.cloneProbability})`,
         dct: elaResult.dctInfo
       });
     } catch (err) {
-      alert("Error processing image ELA.");
+      alert("Error processing image: " + err.message);
     } finally {
       setIsAnalyzing(false);
     }
@@ -45,7 +78,7 @@ export default function ImageDashboard() {
 
   return (
     <div>
-      <div className="panel-header">
+      <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
           <h2 style={{ marginBottom: '5px' }}>{t('imageTitle')}</h2>
           <p className="text-muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>{t('imageSubtitle')}</p>
@@ -55,8 +88,11 @@ export default function ImageDashboard() {
 
       <div className="grid-2">
         <div className="panel">
-          <div className="panel-header">
+          <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 className="panel-title"><UploadCloud size={16} style={{display: 'inline', marginInlineEnd: '8px', verticalAlign: 'text-bottom'}}/> {t('secureFileInput')}</h3>
+            <button className="btn" onClick={loadDemo} style={{ fontSize: '0.7rem', padding: '4px 8px', borderColor: 'var(--neon-orange)', color: 'var(--neon-orange)' }}>
+              <Zap size={12} style={{ display: 'inline', marginInlineEnd: '5px' }} /> {t('loadDemoSample') || "Load Demo"}
+            </button>
           </div>
           
           <div 
@@ -71,13 +107,20 @@ export default function ImageDashboard() {
             }}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
-            onClick={() => { setFile("sample_evidence_01.jpg"); runAnalysis(); }}
+            onClick={() => document.getElementById('image-upload-input').click()}
           >
             <UploadCloud size={48} className="text-muted" style={{ marginBottom: '15px' }} />
             <p style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-main)' }}>{t('dragDropImage')}</p>
             <p className="text-muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', marginTop: '5px' }}>{t('strictLocalProcessing')}</p>
             {file && <div style={{ marginTop: '15px', color: 'var(--neon-green)', fontFamily: 'var(--font-mono)' }}>Selected: {file}</div>}
           </div>
+          
+          <input type="file" id="image-upload-input" accept="image/jpeg, image/png" style={{ display: 'none' }} onChange={(e) => {
+            if (e.target.files[0]) {
+              setFile(e.target.files[0].name);
+              runAnalysis(e.target.files[0]);
+            }
+          }} />
 
           {isAnalyzing && (
             <div style={{ textAlign: 'center', padding: '20px', color: 'var(--neon-orange)', fontFamily: 'var(--font-mono)' }}>

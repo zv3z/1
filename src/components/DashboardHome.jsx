@@ -4,6 +4,7 @@ import { db } from '../db';
 import { Activity, ShieldAlert, Database, FolderOpen } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { useLanguage } from '../context/LanguageContext';
+import SystemIntegrityLog from './SystemIntegrityLog';
 
 const dummyActivityData = [
   { name: '08:00', events: 12 },
@@ -58,13 +59,13 @@ export default function DashboardHome() {
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="panel">
+      <div className="grid-3" style={{ gridTemplateColumns: '1.5fr 1fr 1fr' }}>
+        <div className="panel" style={{ height: '300px' }}>
           <div className="panel-header">
             <h3 className="panel-title">{t('systemActivityLocal')}</h3>
             <Activity size={18} className="text-muted" />
           </div>
-          <div style={{ height: '300px' }}>
+          <div style={{ height: '220px' }}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={dummyActivityData}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
@@ -81,16 +82,16 @@ export default function DashboardHome() {
           </div>
         </div>
 
-        <div className="panel">
+        <div className="panel" style={{ height: '300px' }}>
           <div className="panel-header">
             <h3 className="panel-title">{t('recentCases')}</h3>
             <FolderOpen size={18} className="text-muted" />
           </div>
           {casesCount === 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '250px', color: 'var(--text-muted)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '180px', color: 'var(--text-muted)' }}>
               <Database size={48} style={{ marginBottom: '15px', opacity: 0.5 }} />
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>{t('noCasesCreated')}</p>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginTop: '5px' }}>{t('headToCaseManagement')}</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', textAlign: 'center' }}>{t('noCasesCreated')}</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginTop: '5px', textAlign: 'center' }}>{t('headToCaseManagement')}</p>
             </div>
           ) : (
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
@@ -98,6 +99,8 @@ export default function DashboardHome() {
             </div>
           )}
         </div>
+
+        <SystemIntegrityLog />
       </div>
     </div>
   );

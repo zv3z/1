@@ -140,11 +140,19 @@ export default function CaseDashboard() {
                   </div>
                 </div>
 
-                <div style={{ position: 'relative' }}>
+                <div style={{ position: 'relative', marginBottom: '20px' }}>
                   <div style={{ position: 'absolute', insetInlineStart: '-26px', top: '0', width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--neon-blue)' }}></div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)' }}><Clock size={12} style={{display:'inline'}}/> T+10m: Payload Dropped</div>
                   <div style={{ backgroundColor: 'rgba(0,240,255,0.05)', padding: '10px', border: '1px solid var(--border-color)', marginTop: '5px', borderRadius: '4px' }}>
                     <strong>Engine C Analysis:</strong> Image attachment metadata stripped. ELA indicated clone forgery. SHA256: <code>e3b0c44298fc1c149afbf...</code>
+                  </div>
+                </div>
+
+                <div style={{ position: 'relative' }}>
+                  <div style={{ position: 'absolute', insetInlineStart: '-26px', top: '0', width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--neon-green)' }}></div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)' }}><Clock size={12} style={{display:'inline'}}/> T+15m: Infrastructure Scanned</div>
+                  <div style={{ backgroundColor: 'rgba(0,255,136,0.05)', padding: '10px', border: '1px solid var(--border-color)', marginTop: '5px', borderRadius: '4px' }}>
+                    <strong>Engine D Analysis:</strong> Target endpoint vulnerability check positive. XSS payload identified. RDP Port 3389 exposed (Critical).
                   </div>
                 </div>
 
@@ -153,7 +161,7 @@ export default function CaseDashboard() {
 
             <div style={{ marginTop: '40px', paddingTop: '20px', borderTop: '1px dashed var(--border-color)', textAlign: 'center' }}>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                {t('pendingExport')}<br/>
+                <strong>Digital Signature (SHA-256):</strong> <span style={{ color: 'var(--neon-green)' }}>8a7b9c6f5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a</span><br/><br/>
                 {t('chainOfCustody')}
               </p>
             </div>

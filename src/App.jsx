@@ -1,14 +1,16 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
-import { ShieldAlert, Link as LinkIcon, Image as ImageIcon, Database, FolderOpen, Activity, Globe } from 'lucide-react';
+import { ShieldAlert, Link as LinkIcon, Image as ImageIcon, Database, FolderOpen, Activity, Globe, Crosshair } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 
 import DashboardHome from './components/DashboardHome';
 import PhishingDashboard from './engines/PhishingEngine/PhishingDashboard';
 import URLDashboard from './engines/URLEngine/URLDashboard';
 import ImageDashboard from './engines/ImageEngine/ImageDashboard';
+import VulnDashboard from './engines/VulnEngine/VulnDashboard';
 import ThreatVault from './modules/ThreatVault/ThreatVault';
 import CaseDashboard from './modules/CaseManagement/CaseDashboard';
+import CyberAwareness from './components/CyberAwareness';
 
 function App() {
   const { t, language, toggleLanguage } = useLanguage();
@@ -44,6 +46,9 @@ function App() {
             <NavLink to="/image" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
               <ImageIcon size={18} /> {t('engineC')}
             </NavLink>
+            <NavLink to="/vuln" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+              <Crosshair size={18} /> {t('engineD') || "Engine D: Vuln Scanner"}
+            </NavLink>
 
             <div style={{ padding: '20px 20px 10px', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('structuralModules')}</div>
             <NavLink to="/threat-vault" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
@@ -62,11 +67,13 @@ function App() {
 
         {/* Main Content Area */}
         <main className="main-content">
+          <CyberAwareness />
           <Routes>
             <Route path="/" element={<DashboardHome />} />
             <Route path="/phishing" element={<PhishingDashboard />} />
             <Route path="/url" element={<URLDashboard />} />
             <Route path="/image" element={<ImageDashboard />} />
+            <Route path="/vuln" element={<VulnDashboard />} />
             <Route path="/threat-vault" element={<ThreatVault />} />
             <Route path="/cases" element={<CaseDashboard />} />
           </Routes>
